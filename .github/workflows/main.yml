@@ -1,0 +1,19 @@
+name: Build Portable Arke
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build release
+        run: cargo build --release
+
+      - name: Upload arke.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: arke-portable
+          path: target/release/arke.exe
