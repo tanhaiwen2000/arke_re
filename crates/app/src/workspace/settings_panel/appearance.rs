@@ -326,7 +326,7 @@ pub(super) fn glass_opacity(p: &Page<'_>, _: &mut Context<SettingsPanel>) -> Any
             .flex()
             .items_center()
             .gap(theme::s_12())
-            .child(glass_opacity_slider(
+            d(glass_opacity_slider(
                 opacity,
                 Rc::clone(&p.panel.slider_drag),
             ))
@@ -335,7 +335,8 @@ pub(super) fn glass_opacity(p: &Page<'_>, _: &mut Context<SettingsPanel>) -> Any
                     .w(crate::theme::scaled_px(40.))
                     .text_color(theme::text_muted())
                     .child(format!("{opacity}%")),
-            ),
+            )
+            .into_any_element(),
     )
 }
 
@@ -418,7 +419,7 @@ fn glass_color_body(current: &str) -> AnyElement {
         .flex()
         .rounded(theme::R_FULL)
         .overflow_hidden()
-        .children((0..24).map(|ix| {
+        .children((0_usize..24).map(|ix| {
             let color = theme::accent_from_hue(ix as f32 * 15.);
             let hex_val = Accent::hex(color).to_ascii_lowercase();
             div()
