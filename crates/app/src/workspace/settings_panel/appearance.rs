@@ -326,7 +326,7 @@ pub(super) fn glass_opacity(p: &Page<'_>, _: &mut Context<SettingsPanel>) -> Any
             .flex()
             .items_center()
             .gap(theme::s_12())
-            d(glass_opacity_slider(
+            .child(glass_opacity_slider(
                 opacity,
                 Rc::clone(&p.panel.slider_drag),
             ))
